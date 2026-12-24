@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Never Miss a Match Again: Mastering IPTV Catch-Up and Time-Shift TV</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Never Miss a Match Again: Mastering IPTV Catch-Up and Time-Shift TV</h1>
+    <p>You sat down to watch the second half, the kettle boiled over, and by the time you got back you'd missed the only goal. Or a late meeting ran over and the news bulletin you wanted ended twenty minutes ago. With catch-up and time-shift features, those moments stop mattering. This guide covers how these tools actually work inside an IPTV service, what to check before you rely on them, and how to get them running on the apps you probably already use.</p>
+
+<h2>Catch-Up vs. Time-Shift vs. DVR: Clearing Up the Terms</h2>
+<p>People often use these three terms as if they mean the same thing. They don't, and knowing the difference helps you choose the right tool.</p>
+<ul>
+<li><strong>Catch-up TV</strong> lets you go back through the program guide and play a show that has already aired. The provider keeps a rolling archive of recent broadcasts on its servers, so you browse past listings in the EPG and press play.</li>
+<li><strong>Time-shift</strong> covers pausing, rewinding, or restarting a program that is <em>still airing</em>. If you tune in fifteen minutes late, a "start over" option takes you back to the opening.</li>
+<li><strong>Cloud or local DVR</strong> means you choose what to record ahead of time. The recording is kept until you delete it or hit a storage limit, while a catch-up archive drops older content on a schedule.</li>
+</ul>
+<p>In practice, catch-up and time-shift usually run on the same server archive. If a channel has an archive, you can typically restart live shows and browse past ones too.</p>
+
+<h2>How the Archive Works Behind the Scenes</h2>
+<p>When a provider turns on catch-up for a channel, its servers record that channel's stream around the clock and store it for a set window. Depending on the service and the channel, that window can be anywhere from a day to a couple of weeks. When you pick a past program in the guide, your app sends a request with the channel, start time, and duration, and the server streams back that slice of the recording.</p>
+<p>This explains a few behaviors that confuse new users:</p>
+<ol>
+<li><strong>Not every channel has catch-up.</strong> Archiving costs the provider storage and bandwidth, so it is usually enabled channel by channel. Most apps show a small clock or rewind icon next to channels that support it.</li>
+<li><strong>Accurate EPG data is essential.</strong> The app uses guide times to work out which part of the archive to request. If the EPG is off by an hour, you'll get the wrong program or start halfway through a show.</li>
+<li><strong>Time zones matter.</strong> If the guide and your device disagree on time zone, catch-up playback lands at the wrong point. Many apps include an EPG time offset setting for this reason.</li>
+</ol>
+
+<h2>Getting Catch-Up Working in Popular Apps</h2>
+<p>Support depends on two things: whether your provider offers an archive, and whether your player can use it. Most catch-up services today use the Xtream Codes API, which tells the app which channels have archives and for how many days.</p>
+<h3>Apps with solid support</h3>
+<ul>
+<li><strong>TiviMate</strong> (Android TV, Fire TV): Catch-up works well when you log in with Xtream Codes. Past shows in the guide are marked, and you can scroll back and play them directly.</li>
+<li><strong>IPTV Smarters Pro</strong>: Has a dedicated catch-up section listing archived channels and their past programs.</li>
+<li><strong>Kodi with the PVR IPTV Simple Client</strong>: Supports catch-up through M3U attributes such as <em>catchup</em>, <em>catchup-days</em>, and <em>catchup-source</em>. It takes more setup but gives you a lot of control.</li>
+<li><strong>Televizo and OTT Navigator</strong>: Both handle several catch-up formats and are worth trying if your main app gives you trouble.</li>
+</ul>
+<h3>A quick setup checklist</h3>
+<ol>
+<li>If your provider offers Xtream Codes credentials, log in with those rather than a plain M3U link. Archive information comes through far more reliably that way.</li>
+<li>Load the provider's EPG and check that the current program lines up with what is actually on screen.</li>
+<li>Look for the archive icon on channels, and open a show from yesterday to test playback.</li>
+<li>If playback starts at the wrong time, change the EPG offset in steps of one hour until it lines up.</li>
+</ol>
+
+<h2>Troubleshooting and Choosing a Service That Delivers</h2>
+<p>When catch-up fails, it usually fails in one of a handful of ways. Here are the common ones and their likely causes:</p>
+<ul>
+<li><strong>"Stream not available" on past programs:</strong> The program may be older than the channel's archive window, or the channel has no archive at all.</li>
+<li><strong>The show starts partway through:</strong> Almost always an EPG timing or time zone mismatch. Adjust the offset.</li>
+<li><strong>Rewind works but jumping back hours doesn't:</strong> Some apps limit how far time-shift can go back during a live show. Open the program from the guide's catch-up view instead.</li>
+<li><strong>Buffering on archived content but not live:</strong> Archive requests can come from different servers than live streams. Try again at another time of day. If the problem keeps happening, raise it with your provider.</li>
+</ul>
+<p>If catch-up matters to you, make it part of how you compare services. Ask which channels have archives, how many days they keep, and whether Xtream Codes login is available. Use any trial period to test it with actual past programs instead of trusting a feature list. If you'd like a place to start, <a href="https://topratediptv.iptvnok.com">Top Rated IPTV</a> is a useful option to look at alongside others. Whichever service you choose, try catch-up on the channels you watch most before you commit to a longer plan.</p>
+<p>One more point: only use catch-up through properly licensed services. Legitimate providers and broadcasters have the rights to archive and redistribute their content, which also makes their archives more dependable over time.</p>
+
+<h2>Making Live TV Work on Your Schedule</h2>
+<p>Catch-up and time-shift turn live TV from something you have to be on time for into something that fits your day. Once you know that these features rely on a server-side archive, accurate guide data, and a player that supports them, most of the frustration disappears. Choose a capable app, check your EPG timing, and confirm archive support for the channels you care about. After that, missing the first ten minutes of a show stops being a problem.</p>
+  </article>
+  <footer>Published 2026-12-24</footer>
+</body>
+</html>
