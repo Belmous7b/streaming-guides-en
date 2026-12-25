@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Your Own IPTV DVR: Practical Ways to Record Shows for Later</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Build Your Own IPTV DVR: Practical Ways to Record Shows for Later</h1>
+    <p>Live TV doesn't always fit your schedule. The match kicks off while you're at work, or the documentary airs after you've gone to bed. Catch-up features help when your provider offers them, but they come with limits: archives expire, not every channel has one, and you're relying on someone else's server. Recording your IPTV streams yourself gives you a library you control. This guide covers the main ways to set up your own IPTV DVR, from a single app on a streaming stick to a home server, and what to plan for before you hit record.</p>
+
+<h2>Before You Record: Three Things to Check</h2>
+
+<p>Recording an IPTV stream is technically simple. The stream is already a digital video file arriving over your network, so a recorder mostly just saves it to disk. Still, a few practical points decide whether your setup works or gives you trouble.</p>
+
+<h3>1. Your connection limit</h3>
+<p>Most IPTV subscriptions allow a fixed number of simultaneous connections. <strong>A recording uses a connection just like watching does.</strong> If your plan allows one stream and you record one channel while watching another, one of them will fail or get cut off. If you want to record and watch at the same time, check your plan's limit, or ask about a multi-connection option.</p>
+
+<h3>2. Storage space</h3>
+<p>File size depends on the stream's bitrate, not the length of the show alone. You can estimate it yourself: multiply the bitrate in megabits per second by the number of seconds, then divide by eight to get megabytes. A stream running at 5 Mbps, for example, works out to about 2.25 GB per hour. HD and 4K channels can be much heavier, so an external drive or NAS is usually a better home for recordings than a streaming stick's internal storage.</p>
+
+<h3>3. What you're allowed to record</h3>
+<p>Rules on recording broadcasts for personal time-shifting differ from country to country, and your provider's terms may say something too. Keep recordings for your own viewing, don't redistribute them, and use a properly licensed service.</p>
+
+<h2>Option 1: Player Apps with Built-In Recording</h2>
+
+<p>For most people, the easiest route is an IPTV player that records on its own. This works well on Android TV boxes, NVIDIA Shield, and Fire TV devices.</p>
+
+<ul>
+<li><strong>TiviMate</strong> (premium version) is the best-known choice. You can record instantly from the live channel, or schedule recordings straight from the EPG grid. You choose the storage location, and an external USB drive or network share works best.</li>
+<li><strong>Other Android players</strong> also offer recording, though features differ. Look for EPG-based scheduling, a way to pick the storage location, and support for recurring recordings.</li>
+</ul>
+
+<p>A few tips for app-based recording:</p>
+<ol>
+<li>Load a working EPG (XMLTV) source first. Scheduled recordings depend on accurate programme times.</li>
+<li>Add a few minutes of padding before and after each recording. Broadcasts often run late, especially live sport.</li>
+<li>Turn off sleep or screensaver settings that might put the device into deep standby during a scheduled recording.</li>
+</ol>
+
+<p>The catch is that the device has to be on and the app has to be able to run when the recording starts. If you want something that runs unattended around the clock, look at a server.</p>
+
+<h2>Option 2: A Home DVR Server</h2>
+
+<p>A dedicated DVR server runs on a PC, mini PC, or NAS that stays on all the time. It records in the background and streams the library to every screen in the house. This is the closest you'll get to a cable DVR, except you own it.</p>
+
+<h3>Channels DVR</h3>
+<p>Channels DVR accepts custom M3U playlists and XMLTV guide data, so you can add your IPTV lineup directly. It offers series recording, commercial detection, and apps for most major platforms. It needs a paid subscription, but it's one of the most polished options.</p>
+
+<h3>Plex or Jellyfin with a tuner proxy</h3>
+<p>Plex's Live TV and DVR feature (which requires Plex Pass) expects a hardware tuner such as an HDHomeRun. Tools like <em>Threadfin</em> act as a bridge: they present your M3U playlist as a virtual tuner that Plex can detect. Jellyfin supports M3U tuners and XMLTV natively, and it's free and open source, which makes it a good choice if you like tinkering.</p>
+
+<h3>Kodi with TVHeadend</h3>
+<p>Kodi's IPTV Simple Client is great for watching, but recording needs a backend. TVHeadend can ingest IPTV streams as a network source and handles scheduling and recording, with Kodi acting as the front end.</p>
+
+<p>Whichever server you pick, a stable source makes the biggest difference. A recording is only as good as the stream it captures. If the feed buffers or drops, your file will have gaps. A reliable provider such as the <a href="https://vikingiptv.tvip.dpdns.org">Viking IPTV (US) streaming service</a>, with consistent EPG data and steady streams, makes unattended recording far more dependable.</p>
+
+<h2>Option 3: Manual Recording with FFmpeg or VLC</h2>
+
+<p>If you're comfortable with a command line, FFmpeg can save any stream URL straight to disk without re-encoding, so quality doesn't drop and the CPU barely works:</p>
+
+<p><code>ffmpeg -i "STREAM_URL" -c copy -t 01:30:00 recording.ts</code></p>
+
+<p>The <code>-c copy</code> flag keeps the original video and audio. The <code>-t</code> value sets the duration. Saving as .ts (MPEG transport stream) is a safe choice because the file stays playable even if the recording gets interrupted. You can schedule the command with Task Scheduler on Windows or cron on Linux and macOS.</p>
+
+<p>VLC can do something similar through its Convert/Save option, or through the record button in the advanced controls. It's fine for an occasional capture but awkward for anything scheduled.</p>
+
+<h2>Keeping Your Recordings Organized</h2>
+
+<p>Once recording becomes a habit, the library grows quickly. A little housekeeping keeps it usable:</p>
+<ul>
+<li><strong>Set retention rules.</strong> Most DVR servers can keep only the latest few episodes of a series or delete watched items automatically.</li>
+<li><strong>Use clear file names.</strong> Show name, date, and channel make files easy to find later, especially with manual recordings.</li>
+<li><strong>Remux if needed.</strong> Some players handle MP4 or MKV better than .ts. FFmpeg can switch containers without re-encoding.</li>
+<li><strong>Watch your drive health.</strong> Constant recording writes a lot of data, so a NAS-rated drive is worth considering for always-on servers.</li>
+</ul>
+
+<h2>Choosing the Right Setup</h2>
+
+<p>If you just want to save the odd film or match, an app like TiviMate on a device you already own is enough. If you want series recordings that run while you're asleep or away, a home server like Channels DVR, Jellyfin, or Plex pays off quickly. And if you like full control, FFmpeg turns any computer into a precise recorder. Whatever you pick, check your connection limit, plan your storage, and start from a stable stream. Then live TV runs on your schedule.</p>
+  </article>
+  <footer>Published 2026-12-25</footer>
+</body>
+</html>
