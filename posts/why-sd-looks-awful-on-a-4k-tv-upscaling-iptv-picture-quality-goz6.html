@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why SD Looks Awful on a 4K TV: Upscaling and IPTV Picture Quality</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Why SD Looks Awful on a 4K TV: Upscaling and IPTV Picture Quality</h1>
+    <p>You buy a new 4K television, connect your IPTV app, and turn on an old favorite channel. It looks worse than it did on your old set. The colors are fine, but faces look waxy, edges shimmer, and fast motion stutters. The stream didn't get worse overnight. What changed is the chain of processing between the stream and the screen. This guide explains that chain and how to set it up so SD, HD and 4K channels each look as good as they can.</p>
+
+<h2>The Pixel Gap: Why Every Non-4K Channel Gets Stretched</h2>
+<p>A 4K panel has a fixed grid of 3840 x 2160 pixels, and every image it shows has to fill that grid. Standard definition broadcasts are usually 720 x 576 (in PAL regions) or 720 x 480 (in NTSC regions). HD channels are 1280 x 720 or 1920 x 1080. Whenever the source is smaller than the panel, something has to invent the missing pixels. That job is called <strong>upscaling</strong>.</p>
+<p>For SD the gap is huge. The scaler has to work out most of the image from a small amount of real information. A Full HD channel maps neatly onto a 4K panel because each source pixel becomes a 2 x 2 block, so it usually upscales cleanly. A 720p channel sits in between.</p>
+<p>This is why the same SD channel can look fine on a 32-inch HD TV and rough on a 65-inch 4K set. The bigger screen and the bigger scaling jump both show up every compression artifact the broadcaster left in.</p>
+
+<h3>Who does the upscaling matters</h3>
+<p>Two devices can do the scaling: your streaming box (or stick) and your TV. Many people never think about which one is doing it, but they often differ a lot in quality:</p>
+<ul>
+<li><strong>Budget sticks and boxes</strong> often use simple scaling that softens detail or adds ringing around edges.</li>
+<li><strong>Mid-range and premium TVs</strong> usually have dedicated image processors built for upscaling, and many handle low-resolution sources noticeably better.</li>
+<li><strong>Higher-end streaming devices</strong> can match or beat a TV's scaler, especially if the TV is an entry-level model.</li>
+</ul>
+<p>The practical takeaway is to let the better scaler do the work. If your box can output video at the content's native resolution, the TV handles the upscale. If your box has the stronger processor, locking it to 4K output keeps scaling on the box.</p>
+
+<h2>Interlacing: The Hidden Problem With Older Channels</h2>
+<p>Many SD channels and some HD channels are still broadcast <em>interlaced</em>, labeled as 576i, 480i or 1080i. Interlaced video sends alternating sets of lines in each field instead of complete frames. Old CRT televisions displayed this natively. Modern flat panels can't, so the video has to be <strong>deinterlaced</strong> first.</p>
+<p>Bad deinterlacing is behind a lot of complaints that blame the IPTV service. Common signs include:</p>
+<ul>
+<li>Comb-like jagged lines on moving objects</li>
+<li>Shimmering on scrolling tickers and sports scoreboards</li>
+<li>Motion that looks like it runs at half speed</li>
+</ul>
+<p>Fixing it is usually a matter of software settings. Player apps such as Kodi, VLC and several dedicated IPTV players let you choose a deinterlacing method. Options labeled things like "YADIF 2x" or "Bob" keep full motion smoothness on sports and news. Simpler methods throw away half the motion information. If a channel looks jittery, check this setting before blaming your connection.</p>
+
+<h2>Frame Rate Matching: Ending the Judder</h2>
+<p>Resolution is only part of the picture. Channels in Europe and many other regions broadcast at 25 or 50 frames per second, while North American content runs at 30 or 60, and films are typically 24. Many streaming devices output a fixed 60Hz signal no matter what is playing.</p>
+<p>When 50fps content is pushed into a 60Hz output, some frames have to be repeated unevenly. You see this as a regular hitch during slow camera pans, which is especially obvious on football pitches and in panning landscape shots.</p>
+<p>The fix is <strong>refresh rate matching</strong>. Look for a setting called "Match frame rate," "Auto frame rate," or "Adjust display refresh rate" in your device or player app. Android TV, Apple TV and Kodi all offer versions of this. With it turned on, the output switches to match each channel. You may see a brief black screen while the TV resyncs when you change channels, which is normal and usually worth it for smoother motion.</p>
+
+<h2>Tuning the TV Itself for Each Quality Tier</h2>
+<p>Your television's picture settings can help or hurt each resolution in different ways. A few changes make a clear difference:</p>
+<ol>
+<li><strong>Turn sharpness down.</strong> High sharpness exaggerates compression blocks and halos on SD and HD content. Many TVs look most natural at zero or close to it.</li>
+<li><strong>Use noise reduction carefully.</strong> A low setting can smooth macroblocking on heavily compressed SD channels. On clean 4K streams it just removes fine detail, so switch it off there.</li>
+<li><strong>Be careful with motion smoothing.</strong> Frame interpolation can make sports look fluid but gives drama and films an artificial "soap opera" look. Some TVs let you set it per input or per picture mode.</li>
+<li><strong>Disable overscan.</strong> Settings called "Just Scan," "Screen Fit," or "Fit to Screen" stop the TV from cropping and rescaling the image a second time.</li>
+<li><strong>Check HDR handling.</strong> 4K channels sometimes carry HDR10 or HLG. If HDR content looks dim or washed out, confirm your device is outputting HDR correctly and that the TV's HDMI port has enhanced signal mode enabled.</li>
+</ol>
+<p>If your TV allows it, save a dedicated picture mode for IPTV so these settings don't conflict with your gaming console or Blu-ray player.</p>
+
+<h3>Start with a good source</h3>
+<p>Processing can only work with what it receives. A well-encoded 1080p channel will almost always look better on a 4K screen than a starved, over-compressed one, and a solid 4K stream needs no upscaling at all. Pick a provider that offers consistent stream quality across its SD, HD and 4K tiers. An <a href="https://xtremeiptv.tvip.dpdns.org">Xtreme IPTV streaming service</a> plan with clearly labeled quality options makes it easier to judge how much your display settings actually improve the picture, because you're starting from a dependable baseline.</p>
+
+<h2>Bringing It All Together</h2>
+<p>When a channel looks bad on a modern TV, the stream is only one possible cause. The scaler, the deinterlacer, the frame rate and the TV's own processing all play a part. A short checklist covers most problems:</p>
+<ul>
+<li>Decide whether the box or the TV has the better scaler, and route upscaling to it</li>
+<li>Choose a motion-preserving deinterlacing mode for interlaced channels</li>
+<li>Turn on frame rate matching to get rid of judder</li>
+<li>Lower sharpness, turn off overscan, and adjust noise reduction for each tier</li>
+</ul>
+<p>Spend twenty minutes on these settings and SD channels will look about as good as they can, HD will look clean, and 4K will look the way you expected when you bought the TV.</p>
+  </article>
+  <footer>Published 2026-12-26</footer>
+</body>
+</html>
